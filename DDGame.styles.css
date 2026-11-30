@@ -122,30 +122,6 @@
     width: 100%;
 }
 
-.character-chronicle[b-v43tr8b5bj] {
-    align-self: center;
-    background: #101d2b;
-    border: 1px solid #746341;
-    border-radius: 8px;
-    color: #f5df9b;
-    font-size: 0.9rem;
-    margin: 0.3rem 0 0;
-    padding: 0.5rem 1rem;
-    width: min(42rem, calc(100% - 1.75rem));
-}
-
-.character-chronicle summary[b-v43tr8b5bj] { cursor: pointer; }
-
-.character-chronicle article[b-v43tr8b5bj] {
-    color: #d7e1ee;
-    line-height: 1.5;
-    max-height: 40dvh;
-    overflow-y: auto;
-    padding: 0.5rem;
-}
-
-.character-chronicle article h2[b-v43tr8b5bj] { color: #f5df9b; font-size: 1.2rem; }
-
 .pixi-character-select-surface canvas[b-v43tr8b5bj] {
     display: block;
     height: 100%;
