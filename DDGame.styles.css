@@ -375,7 +375,7 @@
 }
 /* /Components/Rooms/PixiRestSurface.razor.rz.scp.css */
 .pixi-rest-surface[b-her48madf3] { box-sizing: border-box; height: min(calc(100dvh - 7rem), 48rem); min-height: 0; border: 1px solid #536d72; border-radius: 4px; overflow: hidden; position: relative; width: 100%; }
-.pixi-rest-surface canvas[b-her48madf3] { display: block; height: 100%; width: 100%; }
+.pixi-rest-surface canvas[b-her48madf3] { display: block; height: 100%; touch-action: none; width: 100%; }
 .pixi-rest-surface canvas:focus-visible[b-her48madf3] { outline: 3px solid var(--game-color-secondary); outline-offset: -3px; }
 .pixi-rest-keyboard-help[b-her48madf3] { height: 1px; overflow: hidden; position: absolute; width: 1px; }
 .pixi-rest-accessibility-controls[b-her48madf3] { height: 1px; overflow: hidden; position: absolute; width: 1px; }
