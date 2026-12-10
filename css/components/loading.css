@@ -5,14 +5,26 @@
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    gap: 18px;
     min-height: 100vh;
     min-height: 100dvh;
-    padding: 24px;
+    padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px))
+        max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
     text-align: center;
     font-family: 'Atkinson Hyperlegible Next', Arial, sans-serif;
     background: #121b20;
     color: #f2eee4;
+}
+
+.loading-panel {
+    display: grid;
+    justify-items: center;
+    gap: 16px;
+    box-sizing: border-box;
+    width: min(100%, 27rem);
+    padding: clamp(1rem, 4vw, 2rem);
+    border: 1px solid #56686d;
+    border-radius: 12px;
+    background: #18262e;
 }
 
 .loading-mark {
@@ -34,25 +46,41 @@
 }
 
 .loading-message {
-    max-width: 480px;
     margin: 0;
-    font-size: 16px;
-    line-height: 1.5;
+    font-size: clamp(1.25rem, 4vw, 1.5rem);
+    line-height: 1.3;
 }
 
 .loading-progress {
-    width: min(180px, 70vw);
-    height: 3px;
+    display: grid;
+    gap: 8px;
+    width: min(100%, 19rem);
+}
+
+.loading-track {
+    height: 10px;
     overflow: hidden;
-    border-radius: 2px;
+    border: 1px solid #71858a;
+    border-radius: 999px;
     background: #26343a;
 }
 
 .loading-bar {
     height: 100%;
     width: var(--blazor-load-percentage, 0%);
+    border-radius: inherit;
     background: #d0b77c;
     transition: width .2s ease;
+}
+
+.loading-progress-value {
+    min-height: 1.25em;
+    font-size: 0.9rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.loading-progress-value::after {
+    content: var(--blazor-load-percentage-text, "");
 }
 
 .loading-container.script-blocked .loading-progress,
@@ -60,8 +88,13 @@
     display: none;
 }
 
+.loading-recovery:not([hidden]) {
+    display: grid;
+    justify-items: center;
+    gap: 16px;
+}
+
 .script-blocking-instructions {
-    max-width: 480px;
     margin: 0;
     color: #c4cbc8;
     font-size: 14px;
@@ -69,8 +102,19 @@
 }
 
 .loading-container.script-blocked a {
-    color: #ffedc4;
-    padding: 0.5rem;
+    display: inline-grid;
+    place-items: center;
+    min-height: 48px;
+    padding-inline: 1.5rem;
+    border: 1px solid #a5c4b3;
+    border-radius: 8px;
+    background: #31584f;
+    color: #f2eee4;
+}
+
+.loading-container.script-blocked a:focus-visible {
+    outline: 2px solid #f2eee4;
+    outline-offset: 3px;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -37,10 +37,17 @@
 
     <div id="app" class="content">
         <div id="loading-container" class="loading-container" role="status" aria-live="polite" aria-busy="true">
-            <div class="loading-mark" aria-hidden="true"></div>
-            <p id="loading-message" class="loading-message">Loading…</p>
-            <div class="loading-progress" aria-hidden="true">
-                <div class="loading-bar"></div>
+            <div class="loading-panel">
+                <div class="loading-mark" aria-hidden="true"></div>
+                <h1 id="loading-message" class="loading-message">Loading…</h1>
+                <div class="loading-progress" aria-hidden="true">
+                    <div class="loading-track"><div class="loading-bar"></div></div>
+                    <span class="loading-progress-value"></span>
+                </div>
+                <div id="loading-recovery" class="loading-recovery" hidden>
+                    <p class="script-blocking-instructions">If loading keeps failing, check your connection and allow this site's scripts.</p>
+                    <a id="loading-retry" href=".">Reload</a>
+                </div>
             </div>
         </div>
     </div>
@@ -60,16 +67,10 @@
 
                 console.warn("DDGame startup did not complete.", error);
                 loading.classList.add("script-blocked");
-                loading.setAttribute("aria-busy", "false");
                 document.getElementById("loading-message").textContent = "The game couldn't finish loading.";
-
-                const instructions = document.createElement("p");
-                instructions.className = "script-blocking-instructions";
-                instructions.textContent = "If loading keeps failing, check your connection and allow this site's scripts.";
-                const retry = document.createElement("a");
-                retry.href = location.href;
-                retry.textContent = "Reload";
-                loading.append(instructions, retry);
+                document.getElementById("loading-retry").href = location.href;
+                document.getElementById("loading-recovery").hidden = false;
+                loading.setAttribute("aria-busy", "false");
             };
 
             const watchdog = window.setTimeout(() => showStartupError("Startup timed out."), 15000);

@@ -2,17 +2,37 @@
 <html lang="en">
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
     <base href="/editor/" />
     <title>DDGame Content Editor</title>
+    <link rel="preload" href="_framework/blazor.webassembly.js" as="script" />
+    <link rel="modulepreload" href="_framework/dotnet.js" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="stylesheet" href="/css/base/typography.css" />
     <link rel="stylesheet" href="editor.css" />
     <link rel="stylesheet" href="/DDGame.styles.css" />
 </head>
 <body>
-    <div id="app"><main role="status">Loading the content editor…</main></div>
+    <div id="app">
+        <main>
+            <p id="editor-startup-status" role="status">Loading the content editor…</p>
+            <a id="editor-startup-retry" href="./" hidden>Reload the editor</a>
+        </main>
+    </div>
     <div id="blazor-error-ui">The editor encountered an error. <a href="./">Reload the page</a> to restart.</div>
-    <script src="_framework/blazor.webassembly.js"></script>
+    <script type="module" src="editor.mjs"></script>
+    <script src="_framework/blazor.webassembly.js" autostart="false"></script>
+    <script type="module">
+        try {
+            await Blazor.start();
+        } catch (error) {
+            const status = document.getElementById("editor-startup-status");
+            if (status) {
+                status.textContent = "The editor could not start. Reload the page to try again.";
+                document.getElementById("editor-startup-retry").hidden = false;
+            }
+            console.error(error);
+        }
+    </script>
 </body>
 </html>
