@@ -45,7 +45,7 @@
                     <span class="loading-progress-value"></span>
                 </div>
                 <div id="loading-recovery" class="loading-recovery" hidden>
-                    <p class="script-blocking-instructions">If loading keeps failing, check your connection and allow this site's scripts.</p>
+                    <p id="loading-help" class="loading-instructions"></p>
                     <a id="loading-retry" href=".">Reload</a>
                 </div>
             </div>
@@ -61,23 +61,42 @@
     <script>
         (() => {
             let started = false;
-            const showStartupError = (error) => {
-                const loading = document.getElementById("loading-container");
-                if (started || !loading || loading.classList.contains("script-blocked")) return;
-
-                console.warn("DDGame startup did not complete.", error);
-                loading.classList.add("script-blocked");
-                document.getElementById("loading-message").textContent = "The game couldn't finish loading.";
+            const isWaiting = (loading) => !started && loading && !loading.classList.contains("script-blocked");
+            const showRecovery = (message, help) => {
+                document.getElementById("loading-message").textContent = message;
+                document.getElementById("loading-help").textContent = help;
                 document.getElementById("loading-retry").href = location.href;
                 document.getElementById("loading-recovery").hidden = false;
+            };
+
+            const slowStartupNotice = window.setTimeout(() => {
+                if (!isWaiting(document.getElementById("loading-container"))) return;
+                showRecovery("Still loading…", "You can keep waiting or reload to try again.");
+            }, 15000);
+
+            const showStartupError = (error) => {
+                const loading = document.getElementById("loading-container");
+                if (!isWaiting(loading)) return;
+
+                window.clearTimeout(slowStartupNotice);
+                console.warn("DDGame startup did not complete.", error);
+                loading.classList.add("script-blocked");
+                showRecovery("The game couldn't finish loading.", "Check your connection and allow this site's scripts, then reload.");
                 loading.setAttribute("aria-busy", "false");
             };
 
-            const watchdog = window.setTimeout(() => showStartupError("Startup timed out."), 15000);
             window.__ddgMarkBlazorStarted = () => {
                 started = true;
-                window.clearTimeout(watchdog);
+                window.clearTimeout(slowStartupNotice);
             };
+            // Blazor can report a platform startup failure outside the promise returned by start().
+            const reportPlatformError = (error) => {
+                if (typeof error?.message === "string" && error.message.startsWith("Failed to start platform.")) {
+                    showStartupError(error);
+                }
+            };
+            window.addEventListener("unhandledrejection", (event) => reportPlatformError(event.reason));
+            window.addEventListener("error", (event) => reportPlatformError(event.error));
             window.__ddgShowStartupError = showStartupError;
         })();
     </script>

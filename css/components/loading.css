@@ -10,7 +10,6 @@
     padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px))
         max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
     text-align: center;
-    font-family: 'Atkinson Hyperlegible Next', Arial, sans-serif;
     background: #121b20;
     color: #f2eee4;
 }
@@ -94,14 +93,14 @@
     gap: 16px;
 }
 
-.script-blocking-instructions {
+.loading-instructions {
     margin: 0;
     color: #c4cbc8;
     font-size: 14px;
     line-height: 1.6;
 }
 
-.loading-container.script-blocked a {
+.loading-recovery a {
     display: inline-grid;
     place-items: center;
     min-height: 48px;
@@ -112,7 +111,7 @@
     color: #f2eee4;
 }
 
-.loading-container.script-blocked a:focus-visible {
+.loading-recovery a:focus-visible {
     outline: 2px solid #f2eee4;
     outline-offset: 3px;
 }

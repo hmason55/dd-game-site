@@ -14,19 +14,29 @@
     --game-color-lines-default: #71858a;
     --game-color-action-default: #c2b49a;
     --game-border-radius: 8px;
-    --game-font-body: "Atkinson Hyperlegible Next", Arial, sans-serif;
     --game-control-fill: #243740;
     --game-control-border: #71858a;
     --game-control-hover: #35484b;
     --game-control-pressed: #455449;
     --game-control-focus: #f2eee4;
+    /* Keep these roles aligned with the Pixi surface, spacing, and shape tokens. */
+    --game-surface-raised: #26343a;
+    --game-on-surface-muted: #c4cbc8;
+    --game-secondary-container: #214e56;
+    --game-space-sm: .5rem;
+    --game-space-md: .75rem;
+    --game-space-lg: 1rem;
+    --game-shape-medium: .625rem;
+    --game-popup-elevation: 0 2px 4px #09111566, 0 6px 12px #0911154d;
     font-family: var(--game-font-body);
     line-height: 1.45;
     background: var(--game-color-background);
     color: var(--game-color-text-primary);
 }
 *, *::before, *::after { box-sizing: border-box; }
-button, input, select, textarea { font: inherit; }
+:where(h1, h2, h3, h4, h5, h6) { font-family: var(--game-font-display); }
+button, input, select, textarea { font: inherit; font-family: var(--game-font-body); }
+button { font-weight: 700; }
 
 :where(button) {
     min-height: 44px;
@@ -35,7 +45,6 @@ button, input, select, textarea { font: inherit; }
     border-radius: var(--game-border-radius);
     background: var(--game-control-fill);
     color: var(--game-color-text-primary);
-    font-weight: 700;
     cursor: pointer;
     touch-action: manipulation;
 }
@@ -92,7 +101,7 @@ button:where([aria-pressed="true"]) { box-shadow: inset 0 -2px #e9ca83; }
 
 :is(.pixi-menu-overlay-accessibility, .pixi-collection-accessibility) h2 {
     color: #f5df9b;
-    font: 700 1.875rem/1.2 "Alegreya", Georgia, serif;
+    font: 700 1.875rem/1.2 var(--game-font-display);
     margin: 0 0 .75rem;
 }
 
