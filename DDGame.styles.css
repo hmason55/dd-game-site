@@ -209,6 +209,7 @@
 }
 
 .pixi-collection-surface[b-lnu3svvmm3]  .collection-run-menu {
+    --game-toolbar-action-background: var(--game-toolbar-surface);
     position: fixed;
     left: calc(6px + env(safe-area-inset-left));
     bottom: calc(8px + env(safe-area-inset-bottom));
@@ -219,22 +220,15 @@
     justify-items: center;
     gap: 5px;
     padding: 0;
-    border: 0;
-    border-radius: 999px;
-    background: #243740;
-    color: #f5df9b;
     font-size: 12px;
     pointer-events: auto;
 }
-@media (hover: hover) {
-    .pixi-collection-surface[b-lnu3svvmm3]  .collection-run-menu:hover { background: #35484e; }
-}
-.pixi-collection-surface[b-lnu3svvmm3]  .collection-run-menu:active { background: #465858; }
 .pixi-collection-surface[b-lnu3svvmm3]  .collection-run-menu:focus-visible {
-    outline: 3px solid var(--game-color-secondary);
+    outline: 2px solid var(--game-control-focus);
     outline-offset: -3px;
 }
 .pixi-collection-surface[b-lnu3svvmm3]  .collection-run-menu-icon {
+    color: var(--game-color-tertiary);
     width: 14px;
     height: 10px;
     border-block: 2px solid currentColor;
@@ -340,6 +334,8 @@
 .outcome-retry[b-eihfqjne0w] { --game-control-fill: #594321; --game-control-border: #d0b77c; }
 /* /Components/PixiRunControlsSurface.razor.rz.scp.css */
 .pixi-run-controls-surface[b-hip2i8emrl] {
+    --run-rail-start: 70px;
+    --run-rail-end: 6px;
     bottom: env(safe-area-inset-bottom);
     height: 64px;
     left: env(safe-area-inset-left);
@@ -349,22 +345,51 @@
 }
 
 .pixi-run-controls-surface.open[b-hip2i8emrl] { height: calc(100dvh - env(safe-area-inset-bottom)); }
+.pixi-run-controls-surface.has-inventory[b-hip2i8emrl] { --run-rail-end: 116px; }
+@media (max-width: 767px) and (orientation: portrait) {
+    .pixi-run-controls-surface.has-inventory[b-hip2i8emrl] { --run-rail-end: 60px; }
+}
+.pixi-run-controls-surface:not(.renderer-unavailable):has(.pixi-run-resource-rail:not([hidden]))[b-hip2i8emrl]::before,
+.pixi-run-controls-surface.has-inventory:not(.renderer-unavailable):has(.pixi-run-resource-rail:not([hidden]))[b-hip2i8emrl]::after {
+    content: "";
+    position: absolute;
+    bottom: 16px;
+    width: 1px;
+    height: 32px;
+    background: var(--game-control-border);
+    opacity: .55;
+    pointer-events: none;
+    z-index: 1;
+}
+.pixi-run-controls-surface[b-hip2i8emrl]::before { left: calc(var(--run-rail-start) - 3px); }
+.pixi-run-controls-surface[b-hip2i8emrl]::after { right: calc(var(--run-rail-end) - 3px); }
 .pixi-run-resource-rail[b-hip2i8emrl] {
     bottom: 8px;
     height: 48px;
-    left: 70px;
+    left: var(--run-rail-start);
     margin-inline: auto;
     max-width: 490px;
     position: absolute;
-    right: 6px;
+    right: var(--run-rail-end);
     z-index: 1;
 }
-.pixi-run-controls-surface.has-inventory .pixi-run-resource-rail[b-hip2i8emrl] { right: 116px; }
-@media (max-width: 767px) and (orientation: portrait) {
-    .pixi-run-controls-surface.has-inventory .pixi-run-resource-rail[b-hip2i8emrl] { right: 60px; }
-}
 .pixi-run-resource-rail[hidden][b-hip2i8emrl] { display: none; }
-.pixi-run-resource-rail[b-hip2i8emrl]  .run-resource-tooltip { position: absolute; bottom: 54px; max-width: calc(100vw - 24px); padding: 8px 12px; background: #08171c; color: #f4efe3; border: 1px solid #caa65c; border-radius: 4px; pointer-events: none; }
+.pixi-run-resource-rail[b-hip2i8emrl]  .run-resource-tooltip {
+    position: absolute;
+    bottom: calc(100% + var(--game-space-sm));
+    box-sizing: border-box;
+    width: max-content;
+    max-width: min(15rem, calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 16px));
+    padding: var(--game-space-md) var(--game-space-lg);
+    background: var(--game-surface-raised);
+    color: var(--game-color-text-primary);
+    border-radius: var(--game-shape-medium);
+    box-shadow: var(--game-popup-elevation);
+    overflow-wrap: anywhere;
+    pointer-events: none;
+}
+.pixi-run-resource-rail[b-hip2i8emrl]  .run-resource-tooltip strong { display: block; font: 700 1.125rem/1.25 var(--game-font-body); }
+.pixi-run-resource-rail[b-hip2i8emrl]  .run-resource-tooltip p { margin: var(--game-space-sm) 0 0; color: var(--game-on-surface-muted); font-size: .9375rem; line-height: 1.4; }
 .pixi-run-controls-surface canvas[b-hip2i8emrl] { display: block; height: 100%; outline: none; touch-action: manipulation; width: 100%; }
 .pixi-run-controls-surface.open > canvas[b-hip2i8emrl] { touch-action: none; }
 .pixi-run-controls-surface canvas:focus-visible[b-hip2i8emrl] { outline: 3px solid var(--game-color-secondary); outline-offset: -3px; }
@@ -380,7 +405,7 @@
     width: 1px;
 }
 
-.pixi-run-controls-surface.renderer-unavailable[b-hip2i8emrl] { height: auto; min-height: 64px; position: fixed; }
+.pixi-run-controls-surface.renderer-unavailable[b-hip2i8emrl] { background: var(--game-toolbar-surface); height: auto; min-height: 64px; position: fixed; }
 .pixi-run-controls-surface.renderer-unavailable canvas[b-hip2i8emrl] { display: none; }
 .pixi-run-controls-surface.renderer-unavailable .pixi-run-controls-accessibility[b-hip2i8emrl],
 .pixi-run-controls-surface .pixi-run-controls-accessibility:focus-within[b-hip2i8emrl] {
@@ -402,7 +427,7 @@
     min-width: 44px;
 }
 .pixi-run-controls-surface .pixi-run-controls-accessibility:focus-within[b-hip2i8emrl] {
-    background: var(--game-color-surface);
+    background: var(--game-toolbar-surface);
     bottom: calc(64px + env(safe-area-inset-bottom));
     max-height: 80dvh;
     overflow: auto;
