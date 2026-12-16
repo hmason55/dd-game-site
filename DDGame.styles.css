@@ -496,10 +496,9 @@
 }
 /* /Components/Rooms/PixiMapSurface.razor.rz.scp.css */
 .pixi-map-surface[b-1ctqc4of62] {
-    background: #08131f;
+    background: var(--game-toolbar-surface);
     box-sizing: border-box;
-    border: 1px solid #536d72;
-    border-radius: 4px;
+    border-radius: 1rem;
     height: calc(100dvh - 5.5rem - env(safe-area-inset-bottom));
     margin: 0 auto;
     overflow: hidden;
